@@ -1,0 +1,10 @@
+{
+  "main": "dist/hello.js",
+  "scripts": {
+    "dev" :"ts-node-dev --respawn --transpile-only src/hello.ts"
+  },
+  "devDependencies": {
+    "ts-node-dev": "^2.0.0"
+  }
+
+}
