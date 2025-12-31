@@ -16,3 +16,47 @@ type alias  ใช้สร้างชื่อใหม่ให้กับ�
 union type  ใช้กำหนดตัวแปรหรือพารามิเตอร์ที่สามารถรับค่าหลายชนิดได้
 generic type  ใช้สร้างฟังก์ชันหรือคลาสที่สามารถทำงานกับชนิดข้อมูลที่หลากหลายได้ โดยยังคงรักษาความปลอดภัยของชนิดข้อมูล
 object  ใช้เก็บชุดข้อมูลที่มีลักษณะเป็นคู่คีย์-ค่า (key-value pairs)
+//fetch("https://jsonplaceholder.typicode.com/users")
+
+-----------------รูปแบบการใช้งาน generic type -------------------
+จะบันทึกแผนสั้นๆ ลง TODO list แล้วสรุปวิธีใช้ generics พร้อมตัวอย่างสั้น ๆ ครับ
+
+
+ความคืบหน้า: แผนถูกบันทึกแล้ว — ต่อไปสรุปวิธีใช้ generics พร้อมตัวอย่างสั้น ๆ
+
+Generic Functions
+
+ไอเดีย: ฟังก์ชันทำงานกับหลายชนิดข้อมูลโดยรักษา type relation.
+ตัวอย่าง: function identity<T>(x: T): T { return x } — T ถูกกำหนดเมื่อเรียกใช้ (identity<number>(3) หรือ identity("a")).
+Array/objects: function getFirst<T>(arr: T[]): T | undefined { return arr[0] } — เหมือน getFirsstEliment ในไฟล์ของคุณ (ควรคืน T | undefined เพื่อปลอดภัย).
+Generic Types / Interfaces
+
+Generic type alias: type Pair<T, U> = [T, U] — เก็บสองชนิดต่างกัน.
+Generic interface: interface Box<T> { value: T } — ใช้กับ Box<number> หรือ Box<string>.
+Generic Classes
+
+ตัวอย่าง:
+class Stack<T> { private items: T[] = []; push(i: T){ this.items.push(i) } pop(): T | undefined { return this.items.pop() } }
+ใช้เป็น const s = new Stack<string>().
+Constraints (extends)
+
+เมื่อจำเป็นต้องมี property/shape:
+function lengthOf<T extends { length: number }>(x: T): number { return x.length } — รับได้ทั้ง string, array, หรือ object ที่มี length.
+Multiple Type Parameters
+
+เมื่อมีความสัมพันธ์หลายตัว:
+function mapArray<T, U>(arr: T[], fn: (t: T) => U): U[] { return arr.map(fn) }
+Default Type Parameters
+
+ตั้งค่าเริ่มต้นให้ T: function wrap<T = string>(x: T): T[] { return [x] } — ถ้าไม่ระบุจะถือว่า T = string.
+Practical Notes
+
+ใช้ as น้อยๆ — generics ช่วยให้ไม่ต้อง cast บ่อย.
+คืนค่าอาจเป็น T | undefined เมื่อเข้าถึง index ของ array.
+อ่านชื่อให้ชัดเจน — ใช้ TItem, TKey แทน T เมื่อมีหลายตัวเพื่อความชัดเจน.
+เครื่องมือของ TS: generics ทำงานร่วมกับ keyof, mapped types และ utility types (เช่น Partial<T>).
+ถ้าต้องการ ผมสามารถ:
+
+แก้ไข function.ts ให้ปรับ getFirsstEliment เป็น getFirstElement<T>(arr: T[]): T | undefined พร้อมตัวอย่างเพิ่มเติม,
+หรือ
+เพิ่มตัวอย่างสั้น ๆ (class, constrained fn, map) ลงในไฟล์เดียวกันให้เลย — ต้องการให้ผมทำแบบไหน?

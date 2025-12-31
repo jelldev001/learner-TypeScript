@@ -35,5 +35,11 @@ export const Functointype = () => {
     console.log(process("hi"))
     console.log(process(true,3))
     console.log(process(false,3))
+// ใช้generic with arry adn object 
+    function getFirsstEliment <T> (arr :T[]) {
+        return arr[0]
+    }
+    console.log(getFirsstEliment([1,2,3,4,5]))
+    console.log(getFirsstEliment(["a","b","c","d","e" ]))
 
 }
