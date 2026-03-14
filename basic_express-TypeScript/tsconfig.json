@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    // ===== Language features =====
+    "lib": [
+      "ES2020", // ใช้ฟีเจอร์ JS ระดับ ES2020
+      "DOM"     // ใช้ API ของ browser เช่น document, window
+    ],
+    "target": "es2020", // แปลง TS เป็น JS ระดับ ES2020
+    "moduleDetection": "auto", // ให้ TS ตรวจเองว่าไฟล์ไหนเป็น module
+    "jsx": "preserve", // เก็บ JSX ไว้ให้ bundler จัดการ (ลบได้ถ้าไม่ใช้ JSX)
+
+    // ===== Modules support =====
+    "module": "commonjs", // รูปแบบ module สำหรับ Node.js
+    "rootDir": "./src",   // โฟลเดอร์ต้นทางของไฟล์ TypeScript ก็คือ index.tsเก็บไว้ในโฟลเดอร์ src
+    "outDir": "./dist",   // โฟลเดอร์ปลายทางหลัง compile
+
+    // ===== JavaScript support =====
+    "allowJs": true, // อนุญาตให้ใช้ไฟล์ .js ปนกับ .ts
+
+    // ===== Bundler mode =====
+    "moduleResolution": "bundler", // resolve module แบบ bundler (Vite / Webpack)
+
+    // ===== Interoperability =====
+    "esModuleInterop": true, // import CommonJS ได้ง่าย
+    "forceConsistentCasingInFileNames": true, // บังคับชื่อไฟล์ตัวเล็ก-ใหญ่ให้ตรงกัน
+
+    // ===== Best practices =====
+    "strict": true, // เปิดตรวจ type แบบเข้มงวด
+    "skipLibCheck": true, // ไม่ตรวจ type ใน node_modules
+    "noFallthroughCasesInSwitch": true, // กันลืม break ใน switch
+
+    // ===== Stricter flags (ผ่อนปรนไว้) =====
+    "noUnusedLocals": false, // ไม่ error เมื่อตัวแปรไม่ได้ใช้
+    "noUnusedParameters": false, // ไม่ error เมื่อ parameter ไม่ได้ใช้
+    "noPropertyAccessFromIndexSignature": false // อนุญาต access object แบบ dot
+  },
+
+  "include": [
+    "src/**/*" // ให้ TS ตรวจเฉพาะไฟล์ใน src
+  ],
+  "exclude": [
+    "node_modules", // ไม่ตรวจ dependency
+    "dist"          // ไม่ตรวจไฟล์ที่ build แล้ว
+  ]
+}

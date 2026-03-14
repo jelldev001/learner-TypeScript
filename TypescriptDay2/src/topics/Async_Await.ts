@@ -19,12 +19,13 @@ export const Async_Await = () => {
       email: string,
       phone : string
    }
+   //Promise<user> เป็นการ return ถ้าไม่มีค่า return ก็จะใช้ viod 
    async function getUser(): Promise<user> {
-      const response = await fetch("https://jsonplaceholder.typicode.com/users/4")
+      const response = await fetch("https://jsonplaceholder.typicode.com/users/6")
       const data = await response.json()
       return data
    }
-   getUser().then(user => {
+   getUser().then((user) => {
       console.log("user DATA : ", user.phone )
    })
 }

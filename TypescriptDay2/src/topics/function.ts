@@ -1,6 +1,6 @@
 export const Functointype = () => {
 
-    const greet = (name: string, title?: string) => console.log("Hello" + name)
+    const greet = (name: string, title?: string) => console.log("Hello" + name,title)
     // function มี parameter
     const sum = (...numbers: number[]) => {
         return numbers.reduce((accumulatar, currentElement) => accumulatar + currentElement, 0)
